@@ -307,3 +307,93 @@
 //     }
 //     return 0;
 // }
+// int main()
+// {
+//     char s1[1000];
+//     char s2[1000];
+//     char new_s1[1000];
+//     char new_s2[1000];
+//     int k=0;
+//     int j=0;
+//     fgets(s1,sizeof(s1),stdin);
+//     fgets(s2,sizeof(s2),stdin);
+//     int len1=strlen(s1);
+//     int len2=strlen(s2);
+//     for(int i=0;i<len1;i++)
+//     {
+//         if(s1[i]==' ' || s1[i]=='\n')
+//         continue;
+//         if(s1[i]>='A' && s1[i]<='Z')
+//         s1[i]+=32;
+//         new_s1[k++]=s1[i];
+//     }
+//     for(int i=0;i<len2;i++)
+//     {
+//         if(s2[i]==' ' || s2[i]=='\n')
+//         continue;
+//         if(s2[i]>='A' && s2[i]<='Z')
+//         s2[i]+=32;
+//         new_s2[j++]=s2[i];
+//     }
+//     new_s1[k]='\0';
+//     new_s2[j]='\0';
+//     if(strcmp(new_s1,new_s2)==0)
+//     printf("YES");
+//     else
+//     printf("NO");
+//     return 0;
+// }
+// int main()
+// {
+//     char s[40];
+//     scanf("%s",s);
+//     int len=strlen(s);
+//     if(s[len-1]=='r' && s[len-2]=='e')
+//     len-=2;
+//     else if(s[len-1]=='y' && s[len-2]=='l')
+//     len-=2;
+//     else if(s[len-1]=='g' && s[len-2]=='n' && s[len-3]=='i')
+//     len-=3;
+//     else
+//     len=len;
+//     s[len]='\0';
+//     for(int i=0;i<len;i++)
+//     printf("%c",s[i]);
+//     return 0;
+// }
+// int main()
+// {
+//     int x,y,n;
+//     scanf("%d %d %d",&x,&y,&n);
+//     long long sum=0;
+//     long long k=1;
+//     long long p=1;
+//     for(int i=0;i<n;i++)
+//     {
+//         k+=p;
+//         p*=3;
+//     }
+//     sum=k*(x+y);
+//     printf("%lld",sum);
+//     return 0;
+// }
+int main()
+{
+    int n,m,l,r;
+    long long s[1001];
+    s[0]=0;
+    scanf("%d",&n);
+    for(int i=1;i<=n;i++){
+        long long x;
+        scanf("%lld",&x);
+        s[i]=s[i-1]+x;
+    }
+    scanf("%d",&m);
+    for(int i=0;i<m;i++){
+        scanf("%d %d",&l,&r);
+        long long sum=0;
+        sum=s[r]-s[l-1];
+        printf("%lld\n",sum);
+    }
+    return 0;
+}
